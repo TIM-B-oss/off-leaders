@@ -12,7 +12,7 @@ const initialData = {
 const STORAGE_KEY = "leaders-with-tabs-v1";
 const AUTH_KEY = "leaders-with-tabs-auth-v1";
 const THEME_KEY = "leaders-with-tabs-theme-v1";
-const ADMIN_PASSWORD = "123456";
+const ADMIN_PASSWORD = "Dpeq";
 
 const saved = localStorage.getItem(STORAGE_KEY);
 const data = saved ? JSON.parse(saved) : initialData;
