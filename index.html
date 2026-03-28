@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лидеры</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="container">
+      <div class="topbar">
+        <div></div>
+        <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+          <span id="themeToggleIcon">🌙</span>
+        </button>
+      </div>
+
+      <section class="hero">
+        <h1>Лидеры</h1>
+        <p>Мониторинг действующих лидеров серверов</p>
+      </section>
+
+      <div class="tabs" id="tabs"></div>
+
+      <div class="search-wrap">
+        <input
+          id="searchInput"
+          class="search"
+          type="text"
+          placeholder="Поиск по нику лидера..."
+        />
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Игровой ник</th>
+              <th>Организация</th>
+              <th>Дата назначения</th>
+              <th>Статус</th>
+              <th>VK</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty" id="emptyState">Ничего не найдено</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="leader-panel-trigger" id="openPanel" title="Панель лидеров">⚙</button>
+
+  <div class="modal-wrap login-overlay" id="loginModal">
+    <div class="login-card">
+      <div class="login-card-header">
+        <div class="login-card-title-wrap">
+          <div class="login-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L19 6V11C19 16 15.5 20 12 21C8.5 20 5 16 5 11V6L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Панель администратора</h2>
+            <p>Управление списком лидеров и серверами</p>
+          </div>
+        </div>
+        <button class="login-close-btn" id="closeLoginModal">×</button>
+      </div>
+
+      <div class="login-card-body">
+        <label class="login-label" for="adminPasswordInput">Пароль администратора</label>
+        <input
+          id="adminPasswordInput"
+          class="login-input"
+          type="password"
+          placeholder="Введите пароль"
+        />
+        <button class="login-submit-btn" id="loginBtn">Войти</button>
+        <div class="login-error-box" id="loginError">Неверный пароль</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="panelModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h2>Панель лидеров</h2>
+          <p>Управление списком действующих лидеров</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-light btn-small" id="logoutBtn">Выйти</button>
+          <button class="close-btn" id="closePanel">×</button>
+        </div>
+      </div>
+
+      <div class="modal-content">
+        <section class="panel-card">
+          <h3>Массовое добавление</h3>
+          <p class="sub">Формат: ID | Город | Ник | Организация | Дата | Статус | VK</p>
+          <label class="field-label" for="bulkInput">Данные</label>
+          <textarea id="bulkInput" placeholder="1 | Санкт-Петербург | Ivan_Ivanov | УМВД | 21.03 | Лидер | https://vk.com/id1"></textarea>
+          <div class="action-row">
+            <button class="btn btn-primary" id="bulkImportBtn">Импортировать</button>
+            <button class="btn btn-danger" id="bulkClearBtn">Очистить таблицу</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Добавить лидера</h3>
+          <div class="form-grid">
+            <div class="two-col">
+              <div>
+                <label class="field-label">ID</label>
+                <input id="addId" type="number" placeholder="1" />
+              </div>
+              <div>
+                <label class="field-label">Город</label>
+                <select id="addCity">
+                  <option>Санкт-Петербург</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label class="field-label">Дата назначения</label>
+                <input id="addDate" type="text" placeholder="Например: 21.03" />
+              </div>
+              <div>
+                <label class="field-label">Статус</label>
+                <input id="addStatus" type="text" value="Лидер" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Ник</label>
+              <input id="addNick" type="text" placeholder="Например: Ivan_Ivanov" />
+            </div>
+
+            <div>
+              <label class="field-label">Организация</label>
+              <input id="addOrg" type="text" placeholder="Например: Правительство" />
+            </div>
+
+            <div>
+              <label class="field-label">VK</label>
+              <input id="addVk" type="text" placeholder="https://vk.com/id123456" value="#" />
+            </div>
+
+            <button class="btn btn-primary btn-block" id="addLeaderBtn">Добавить</button>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <h3>Редактировать лидера</h3>
+          <label class="field-label">Ник для поиска</label>
+          <input id="editSearchNick" type="text" placeholder="Например: Ivan_Ivanov" />
+          <div class="action-row">
+            <button class="btn btn-light btn-block" id="loadLeaderBtn">Загрузить</button>
+          </div>
+
+          <div class="editor-box" id="editorBox">
+            <div class="form-grid">
+              <div class="two-col">
+                <div>
+                  <label class="field-label">ID</label>
+                  <input id="editId" type="number" />
+                </div>
+                <div>
+                  <label class="field-label">Город</label>
+                  <select id="editCity">
+                    <option>Санкт-Петербург</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div>
+                  <label class="field-label">Дата назначения</label>
+                  <input id="editDate" type="text" />
+                </div>
+                <div>
+                  <label class="field-label">Статус</label>
+                  <input id="editStatus" type="text" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">Ник</label>
+                <input id="editNick" type="text" />
+              </div>
+
+              <div>
+                <label class="field-label">Организация</label>
+                <input id="editOrg" type="text" />
+              </div>
+
+              <div>
+                <label class="field-label">VK</label>
+                <input id="editVk" type="text" />
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn-primary" id="saveEditBtn">Сохранить изменения</button>
+                <button class="btn btn-danger" id="deleteLeaderBtn">Удалить лидера</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">ID скрыт в таблице, но влияет на порядок. ID 1 — самый высокий.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="confirmClearModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">
+          <h2>Подтверждение</h2>
+          <p>Очистить таблицу текущего сервера?</p>
+        </div>
+        <button class="close-btn" id="closeConfirmClearModal">×</button>
+      </div>
+
+      <div class="modal-content">
+        <section class="panel-card">
+          <div class="confirm-box">
+            <div class="confirm-text">
+              Весь список выбранного сервера будет удалён.
+            </div>
+            <div class="action-row">
+              <button class="btn btn-danger" id="confirmClearBtn">Очистить</button>
+              <button class="btn btn-light" id="cancelClearBtn">Отмена</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
